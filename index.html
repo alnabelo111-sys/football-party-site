@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ماتش الشلة</title>
+  <meta name="description" content="نتائج مباشرة، مباريات اليوم، جداول الدوريات، أخبار وانتقالات كرة القدم بالعربي. وألعاب كرة مع أصحابك برابط واحد.">
+  <meta name="theme-color" content="#0B1424" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta property="og:title" content="ماتش الشلة: نتائج وأخبار كرة القدم">
+  <meta property="og:description" content="مباريات اليوم والنتائج المباشرة، الترتيب، الأخبار والانتقالات بالعربي. وألعاب كرة مع أصحابك.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://football.getaniport.com/icons/og.png">
+  <meta property="og:url" content="https://football.getaniport.com/">
+  <meta property="og:site_name" content="ماتش الشلة">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    // set theme before first paint (no flash)
+    try { const t = localStorage.getItem('mtch.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#view">انتقل للمحتوى</a>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#/"><span class="brand-mark" data-icon="ball"></span><span>ماتش الشلة</span></a>
+      <nav class="mainnav" aria-label="الأقسام">
+        <a href="#/" data-tab="home">الرئيسية</a>
+        <a href="#/matches" data-tab="matches">المباريات</a>
+        <a href="#/news" data-tab="news">الأخبار</a>
+        <a href="#/transfers" data-tab="transfers">الانتقالات</a>
+        <a href="#/leagues" data-tab="leagues">الدوريات</a>
+        <a href="#/games" data-tab="games" class="nav-games"><span data-icon="games"></span>الألعاب</a>
+      </nav>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي/النهاري"></button>
+      <a class="icon-btn" href="#/me" data-tab="me" aria-label="حسابي"><span data-icon="user"></span></a>
+    </div>
+  </header>
+  <main id="view" class="page" tabindex="-1"></main>
+  <footer class="sitefoot">
+    <div><b>ماتش الشلة</b> · نتائج ومباريات وأخبار كرة القدم بالعربي، وألعاب مع أصحابك.</div>
+    <small>النتائج والجداول وشعارات الأندية: ESPN. الأخبار: BBC عربي، الجزيرة نت، RT عربي، فرانس 24، ويوتيوب. أسماء وصور اللاعبين: Wikidata وWikimedia Commons برخص حرة. ما فيه إعلانات.</small>
+  </footer>
+  <nav class="tabs" aria-label="الأقسام">
+    <ul>
+      <li><a href="#/" data-tab="home"><span data-icon="home"></span>الرئيسية</a></li>
+      <li><a href="#/matches" data-tab="matches"><span data-icon="calendar"></span>المباريات</a></li>
+      <li><a href="#/news" data-tab="news"><span data-icon="news"></span>الأخبار</a></li>
+      <li><a href="#/leagues" data-tab="leagues"><span data-icon="leagues"></span>الدوريات</a></li>
+      <li><a href="#/games" data-tab="games"><span data-icon="games"></span>الألعاب</a></li>
+    </ul>
+  </nav>
+  <script src="vendor/peerjs.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
