@@ -1,0 +1,19 @@
+// The home page before its data comes: three big buttons, today's matches, the latest news. Pure, so the page builder puts
+// the same thing in the HTML: visitors see it at once and nothing moves when the matches and the news arrive.
+import { icon } from './icons.js';
+
+export const HOME_MATCHES = 6, HOME_NEWS = 5;
+export const HOME_FACES = ['Lionel Messi', 'Cristiano Ronaldo', 'Mohamed Salah'];
+export const HOME_PICS = ['d8186074293995.jpg', '15bd6c948e6d42.jpg', '0990dde5c2ecec.jpg']; // tests/home.test.js checks them
+const wait = (n, cls) => `<div class="sk ${cls}" aria-hidden="true"></div>`.repeat(n);
+const head = (title, href, id) => `<div class="panel-h"><h2${id ? ` id="${id}"` : ''}>${title}</h2><a class="more" href="${href}">الكل</a></div>`;
+
+export const homeShell = () => `<div class="home">
+    <nav class="h-play" aria-label="العب">
+      <a class="hp hp-play" href="#/games"><span class="faces" aria-hidden="true">${HOME_PICS.map(f => `<img src="data/img/${f}" alt="" width="64" height="64">`).join('')}</span><b>العب الحين</b>${icon('play')}</a>
+      <a class="hp hp-friends" href="#/friends">${icon('user')}<b>مع أصحابك</b></a>
+      <a class="hp hp-daily" href="#/daily">${icon('calendar')}<b>تحدي اليوم</b></a>
+    </nav>
+    <section class="panel h-matches">${head('مباريات اليوم', '#/matches', 'hDay')}<div id="hMatchList" class="mlist">${wait(HOME_MATCHES, 'sk-m')}</div></section>
+    <section class="panel h-news">${head('آخر الأخبار', '#/news')}<div id="hNews">${wait(HOME_NEWS, 'sk-n')}</div></section>
+  </div>`;

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://football.getaniport.com/sitemap.xml
+Sitemap: https://football.getaniport.com/sitemap-auto.xml
