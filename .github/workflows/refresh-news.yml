@@ -1,0 +1,71 @@
+# Runs in the public site repo (copied there by npm run deploy): refreshes data/news.json about every 15 minutes.
+# GitHub starts scheduled jobs hours late, so each run starts the next one itself. The pause between two runs is the
+# wait timer of the environment "news" (in the public repo: Settings, Environments, news). It uses no computer time.
+# The schedule and each deploy only start the chain again if it ever stops. To stop it: disable this workflow.
+name: Refresh news
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: refresh-news
+  cancel-in-progress: false
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    environment:
+      name: news
+      deployment: false
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # the newest site: there may have been a deploy during the pause
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-news.mjs
+      - name: Publish when there are new stories
+        run: |
+          if git diff --quiet -- data/news.json; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          git commit -q -m "Refresh news"
+          git push -q
+      # the matches people can guess, and their results (scripts/fixtures.mjs)
+      - name: Matches to guess
+        if: ${{ !cancelled() }}
+        run: |
+          node scripts/fixtures.mjs
+          git add data/fixtures.json data/squads.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Matches to guess"
+          git push -q
+      # once a day, just after midnight in Baghdad: the new riddle, new results and fixtures (scripts/auto-pages.mjs)
+      - name: The pages of the day
+        if: ${{ !cancelled() }}
+        run: |
+          node scripts/auto-pages.mjs
+          git add -A riddle vs quiz data sitemap-auto.xml
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Pages of the day"
+          git push -q
+      - name: Start the next round
+        if: ${{ !cancelled() }} # also after a round that failed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # without the pause this would run non-stop: then leave the next round to the schedule
+          pause=$(gh api "repos/$GH_REPO/environments/news" --jq '[.protection_rules[] | select(.type == "wait_timer") | .wait_timer][0] // 0')
+          if [ "${pause:-0}" -ge 5 ]; then gh workflow run refresh-news.yml --ref main; else echo "the environment news has no wait timer"; fi
